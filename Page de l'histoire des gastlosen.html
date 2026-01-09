@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Les voies des Gastlosen</title>
+        <link rel="stylesheet" href="style.css">
+        
+    </head>
+    <body>
+<script>
+
+    // Navigation simple entre les pages
+    const links = document.querySelectorAll('nav a');
+    const pages = ['accueil', 'secteurs', 'voies', 'info', 'histoire'];
+    
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            
+            // Masquer toutes les pages
+            pages.forEach(pageId => {
+                const page = document.getElementById(pageId);
+                if (page) {
+                    page.style.display = 'none';
+                }
+            });
+            
+            // Afficher la page ciblée
+            const targetPage = document.getElementById(targetId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+            }
+        });
+    });
+</script>
+</body>
+</html>
