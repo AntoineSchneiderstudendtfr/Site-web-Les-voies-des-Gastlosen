@@ -1,45 +1,49 @@
-<!-- PAGE LISTE DES VOIES -->
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Les voies des Gastlosen</title>
-        <link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les voies des Gastlosen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page-voies">
+        <nav>
+            <img src="logo" alt="logo">
+            <a href="Page d'acceuil.html">Accueil</a>
+            <a href="Pages des secteurs.html">Les secteurs de grimpes</a>
+            <a href="Page des voies.html">Voies</a>
+            <a href="page d'information pratique.html">Information pratique</a>
+            <a href="Page de l'histoire des gastlosen.html">L'histoire des Gastlosen</a>
+        </nav>
         
-    </head>
-    <body>
-<div id="voies" class="container" style="display: none;">
-    <div class="search-bar">
-        <input type="text" placeholder="🔍 Chercher une voie">
-    </div>
-    
-    <div class="route-list">
-        <div class="route-card">
-            <div class="route-image"></div>
-            <div class="route-info">
-                <h3>Nom de la voie</h3>
-                <div class="route-details">
-                    <p><strong>Niveau :</strong> 5a</p>
-                    <p><strong>Longueur :</strong> 20 mètre</p>
-                    <p><strong>Secteur / zone :</strong> <a href="#">secteur 1</a> zone A</p>
-                    <p><strong>Description :</strong> Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte</p>
+        <div class="search-bar">
+            <input type="text" placeholder="🔍 Chercher une voie">
+        </div>
+        
+        <div class="voies-container">
+            <div class="voie-card">
+                <img src="votre-image-voie.jpg" alt="Voie" class="voie-thumbnail">
+                <div class="voie-info">
+                    <h3>Nom de la voie</h3>
+                    <p>Niveau : 5a</p>
+                    <p>Longueur : 20 mètre</p>
+                    <p>Secteur / zone : <a href="#">secteur 1</a> zone A</p>
+                    <p>Description : Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte</p>
+                </div>
+            </div>
+            
+            <div class="voie-card">
+                <img src="votre-image-voie2.jpg" alt="Voie" class="voie-thumbnail">
+                <div class="voie-info">
+                    <h3>Nom de la voie</h3>
+                    <p>Niveau : 6b+</p>
+                    <p>Longueur : 80 mètre</p>
+                    <p>Secteur / zone : <a href="#">secteur 3</a> zone C</p>
+                    <p>Description : Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte</p>
                 </div>
             </div>
         </div>
-        
-        <div class="route-card">
-            <div class="route-image"></div>
-            <div class="route-info">
-                <h3>Nom de la voie</h3>
-                <div class="route-details">
-                    <p><strong>Niveau :</strong> 6b+</p>
-                    <p><strong>Longueur :</strong> 80 mètre</p>
-                    <p><strong>Secteur / zone :</strong> <a href="#">secteur 3</a> zone C</p>
-                    <p><strong>Description :</strong> Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte</p>
-                </div>
-            </div>
-        </div>
     </div>
-</div>
+</body>
 </html>

@@ -1,39 +1,46 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Les voies des Gastlosen</title>
-        <link rel="stylesheet" href="style.css">
-        
-    </head>
-    <body>
-<script>
-
-    // Navigation simple entre les pages
-    const links = document.querySelectorAll('nav a');
-    const pages = ['accueil', 'secteurs', 'voies', 'info', 'histoire'];
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les voies des Gastlosen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page-accueil">
+        <nav>
+            <img src="logo" alt="logo">
+            <a href="Page d'acceuil.html">Accueil</a>
+            <a href="Pages des secteurs.html">Les secteurs de grimpes</a>
+            <a href="Page des voies.html">Voies</a>
+            <a href="page d'information pratique.html">Information pratique</a>
+            <a href="Page de l'histoire des gastlosen.html">L'histoire des Gastlosen</a>
+        </nav>
     
-    links.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetId = link.getAttribute('href').substring(1);
-            
-            // Masquer toutes les pages
-            pages.forEach(pageId => {
-                const page = document.getElementById(pageId);
-                if (page) {
-                    page.style.display = 'none';
-                }
-            });
-            
-            // Afficher la page ciblée
-            const targetPage = document.getElementById(targetId);
-            if (targetPage) {
-                targetPage.style.display = 'block';
-            }
-        });
-    });
-</script>
+    <div class="histoire-content">
+        <h1>L'histoire des Gastlosen</h1>
+        
+        <div class="histoire-section">
+            <img src="votre-image-histoire1.jpg" alt="Histoire" class="histoire-image">
+            <div class="histoire-text">
+                Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte
+            </div>
+        </div>
+        
+        <div class="histoire-section reverse">
+            <img src="votre-image-histoire2.jpg" alt="Histoire" class="histoire-image">
+            <div class="histoire-text">
+                Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte
+            </div>
+        </div>
+        
+        <div class="histoire-section">
+            <img src="votre-image-histoire3.jpg" alt="Histoire" class="histoire-image">
+            <div class="histoire-text">
+                Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte Texte
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>

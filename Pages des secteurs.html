@@ -1,19 +1,27 @@
-    <!-- PAGE SECTEUR -->
-    <!DOCTYPE html>
-    <html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Les voies des Gastlosen</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-    <div id="secteurs" class="container" style="display: none;">
-        <div class="sector-layout">
-            <div class="sector-sidebar">
-                <ul class="sector-list">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les voies des Gastlosen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page-secteur">
+        <nav>
+            <img src="logo" alt="logo">
+            <a href="Page d'acceuil.html">Accueil</a>
+            <a href="Pages des secteurs.html">Les secteurs de grimpes</a>
+            <a href="Page des voies.html">Voies</a>
+            <a href="page d'information pratique.html">Information pratique</a>
+            <a href="Page de l'histoire des gastlosen.html">L'histoire des Gastlosen</a>
+        </nav>
+        
+        <div class="secteur-container">
+            <div class="sidebar">
+                <ul class="zone-list">
                     <li>Zone A</li>
-                    <li>Zone B</li>
+                    <li class="active">Zone B</li>
                     <li>Zone C</li>
                     <li>Zone D</li>
                     <li>Zone E</li>
@@ -21,49 +29,62 @@
                     <li>Zone G</li>
                 </ul>
                 
-                <div style="margin-top: 30px;">
-                    <p>Secteur 1</p>
-                    <p>Secteur 2</p>
-                    <p>Secteur 3</p>
-                </div>
+                <ul class="secteur-menu">
+                    <li><span class="marker-circle"></span>Secteur 1</li>
+                    <li><span class="marker-circle"></span>Secteur 2</li>
+                    <li class="active"><span class="marker-circle"></span>Secteur 3</li>
+                </ul>
+
             </div>
             
-            <div class="sector-content">
-                <h2>Secteur 3</h2>
-                
-                <div class="info-section">
-                    <h3>Information sur le secteur</h3>
-                    <p>Paragraphe de la description du secteur</p>
+            <div class="main-content">
+                <div class="secteur-header">
+                    <div class="secteur-image-container">
+                        <h2 style="margin-bottom: 20px;">Secteur 3</h2>
+                        <img src="votre-image-secteur.jpg" alt="Secteur 3" class="secteur-image">
+                        <div class="secteur-labels">
+                            <span>voie 1</span>
+                            <span>voie 2</span>
+                            <span>voie 3</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3>Information sur le secteur</h3>
+                        <p>Paragraphe de la description du secteur</p>
+                    </div>
                 </div>
                 
-                <div class="info-section">
-                    <h3>Accès</h3>
-                    <p>Paragraphe qui nous explique comment accéder au secteur</p>
-                </div>
-                
-                <div class="info-section">
-                    <h3>Voies du secteur</h3>
-                    <table class="routes-table">
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td><a href="#">Nom de la voie</a></td>
-                                <td>6a</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td><a href="#">Nom de la voie</a></td>
-                                <td>5c+</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td><a href="#">Nom de la voie</a></td>
-                                <td>5b</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="secteur-details">
+                    <div class="access-section">
+                        <h3>Accès</h3>
+                        <p>Paragraphe qui nous explique comment accéder au secteur</p>
+                    </div>
+                    
+                    <div class="voies-section">
+                        <h3>Voies du secteur</h3>
+                        <ul class="voies-list">
+                            <li>
+                                <span>1</span>
+                                <a href="#">Nom de la voie</a>
+                                <span>6a</span>
+                            </li>
+                            <li>
+                                <span>2</span>
+                                <a href="#">Nom de la voie</a>
+                                <span>5c+</span>
+                            </li>
+                            <li>
+                                <span>3</span>
+                                <a href="#">Nom de la voie</a>
+                                <span>5b</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    </html>
+
+</body>
+</html>
