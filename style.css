@@ -404,7 +404,7 @@
             display: grid;
             grid-template-columns: 280px 1fr;
             gap: 0;
-            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            background: linear-gradient(135deg, #f5efef, #2d2d2d);
             min-height: calc(100vh - 100px);
         }
 
