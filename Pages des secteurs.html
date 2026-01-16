@@ -9,7 +9,7 @@
 <body>
     <div id="page-secteur">
         <nav>
-            <img src="logo" alt="logo">
+            <img src="/image/logo.png" alt="logo">
             <a href="Page d'acceuil.html">Accueil</a>
             <a href="Pages des secteurs.html">Les secteurs de grimpes</a>
             <a href="Page des voies.html">Voies</a>
@@ -20,45 +20,70 @@
         <div class="secteur-container">
             <div class="sidebar">
                 <ul class="zone-list">
-                    <li>Zone A</li>
-                    <li class="active">Zone B</li>
-                    <li>Zone C</li>
-                    <li>Zone D</li>
-                    <li>Zone E</li>
-                    <li>Zone F</li>
-                    <li>Zone G</li>
+                    <li data-zone="a">
+                        Zone A
+                        <ul class="secteur-menu">
+                            <li data-secteur="a1"><span class="marker-circle"></span>Secteur 1</li>
+                        </ul>
+                    </li>
+                    <li data-zone="b">
+                        Zone B
+                        <ul class="secteur-menu">
+                            <li data-secteur="b1"><span class="marker-circle"></span>Secteur 1</li>
+                            <li data-secteur="b2"><span class="marker-circle"></span>Secteur 2</li>
+                            <li data-secteur="b3"><span class="marker-circle"></span>Secteur 3</li>
+                        </ul>
+                    </li>
+                    <li data-zone="c">
+                        Zone C
+                        <ul class="secteur-menu">
+                            <li data-secteur="c1"><span class="marker-circle"></span>Secteur 1</li>
+                        </ul>
+                    </li>
+                    <li data-zone="d">
+                        Zone D
+                        <ul class="secteur-menu">
+                            <li data-secteur="d1"><span class="marker-circle"></span>Secteur 1</li>
+                        </ul>
+                    </li>
+                    <li data-zone="e">
+                        Zone E
+                        <ul class="secteur-menu">
+                            <li data-secteur="e1"><span class="marker-circle"></span>Secteur 1</li>
+                        </ul>
+                    </li>
+                    <li data-zone="f">
+                        Zone F
+                        <ul class="secteur-menu">
+                            <li data-secteur="f1"><span class="marker-circle"></span>Secteur 1</li>
+                        </ul>
+                    </li>
+                    <li data-zone="g">
+                        Zone G
+                        <ul class="secteur-menu">
+                            <li data-secteur="g1"><span class="marker-circle"></span>Secteur 1</li>
+                        </ul>
+                    </li>
                 </ul>
-                
-                <ul class="secteur-menu">
-                    <li><span class="marker-circle"></span>Secteur 1</li>
-                    <li><span class="marker-circle"></span>Secteur 2</li>
-                    <li class="active"><span class="marker-circle"></span>Secteur 3</li>
-                </ul>
-
             </div>
             
-            <div class="main-content">
+            <div class="main-content" id="main-content">
                 <div class="secteur-header">
                     <div class="secteur-image-container">
-                        <h2 style="margin-bottom: 20px;">Secteur 3</h2>
+                        <h2>Secteur 3</h2>
                         <img src="votre-image-secteur.jpg" alt="Secteur 3" class="secteur-image">
-                        <div class="secteur-labels">
-                            <span>voie 1</span>
-                            <span>voie 2</span>
-                            <span>voie 3</span>
-                        </div>
                     </div>
                     
                     <div class="info-box">
                         <h3>Information sur le secteur</h3>
-                        <p>Paragraphe de la description du secteur</p>
+                        <p>Paragraphe de la description du secteur. Ce secteur offre une variété de voies d'escalade adaptées à différents niveaux. Les parois sont bien exposées et offrent une vue spectaculaire sur les Alpes.</p>
                     </div>
                 </div>
                 
                 <div class="secteur-details">
                     <div class="access-section">
                         <h3>Accès</h3>
-                        <p>Paragraphe qui nous explique comment accéder au secteur</p>
+                        <p>Pour accéder au secteur, suivez le sentier principal depuis le parking. Comptez environ 30 minutes de marche. Le chemin est bien balisé et accessible même pour les débutants.</p>
                     </div>
                     
                     <div class="voies-section">
@@ -66,25 +91,109 @@
                         <ul class="voies-list">
                             <li>
                                 <span>1</span>
-                                <a href="#">Nom de la voie</a>
+                                <a href="#">Voie de l'Aigle</a>
                                 <span>6a</span>
                             </li>
                             <li>
                                 <span>2</span>
-                                <a href="#">Nom de la voie</a>
+                                <a href="#">Le Passage Secret</a>
                                 <span>5c+</span>
                             </li>
                             <li>
                                 <span>3</span>
-                                <a href="#">Nom de la voie</a>
+                                <a href="#">Dalle du Soleil</a>
                                 <span>5b</span>
+                            </li>
+                            <li>
+                                <span>4</span>
+                                <a href="#">Fissure Verticale</a>
+                                <span>6b</span>
+                            </li>
+                            <li>
+                                <span>5</span>
+                                <a href="#">Le Dévers</a>
+                                <span>7a</span>
                             </li>
                         </ul>
                     </div>
                 </div>
             </div>
         </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <p></p>
+                </div>
+
+                <div class="footer-section">
+                    <p></p>
+                </div>
+
+                <div class="footer-section footer-contact">
+                    <p></p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p></p>
+            </div>
+        </footer>
     </div>
 
+    <script>
+       const zoneItems = document.querySelectorAll('.zone-list > li');
+const secteurItems = document.querySelectorAll('.secteur-menu li');
+const mainContent = document.getElementById('main-content');
+
+// Gestion des clics sur les zones
+for (let i = 0; i < zoneItems.length; i++) {
+    let zone = zoneItems[i];
+    
+    zone.addEventListener('click', (e) => {
+        if (e.target.closest('.secteur-menu li')) {
+            return;
+        }
+        
+        e.stopPropagation();
+        
+        if (zone.classList.contains('active')) {
+            zone.classList.remove('active');
+            mainContent.classList.remove('show');
+            return;
+        }
+        
+        // Retirer l'active de toutes les zones
+        for (let j = 0; j < zoneItems.length; j++) {
+            zoneItems[j].classList.remove('active');
+        }
+        
+        zone.classList.add('active');
+        mainContent.classList.remove('show');
+        
+        // Retirer l'active des secteurs
+        for (let k = 0; k < secteurItems.length; k++) {
+            secteurItems[k].classList.remove('active');
+        }
+    });
+}
+
+// Gestion des clics sur les secteurs
+for (let i = 0; i < secteurItems.length; i++) {
+    let secteur = secteurItems[i];
+    
+    secteur.addEventListener('click', (e) => {
+        e.stopPropagation();
+        
+        // Retirer l'active de tous les secteurs
+        for (let j = 0; j < secteurItems.length; j++) {
+            secteurItems[j].classList.remove('active');
+        }
+        
+        secteur.classList.add('active');
+        mainContent.classList.add('show');
+    });
+}
+    </script>
 </body>
 </html>
