@@ -1,0 +1,329 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(40, 40, 40, 0.95));
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        nav img {
+            width: 80px;
+            height: auto;
+            filter: brightness(1.2);
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 90px);
+            color: white;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 
+                3px 3px 6px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(255, 107, 53, 0.5);
+            white-space: nowrap;
+            animation: titleAppear 1.5s ease-out;
+        }
+
+        @keyframes titleAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .text-block {
+            padding: 60px 40px;
+            margin: 80px 0;
+            max-width: 1000px;
+            text-align: left;
+        }
+
+        .text-block h2 {
+            color: #ff6b35;
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .text-block p {
+            color: #ffffff;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .zones-section {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .mountain-container {
+            position: relative;
+            display: block;
+            width: 95%;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border: 2px solid #ff6b35;
+            overflow: hidden;
+        }
+
+        .mountain-image {
+            width: 100%;
+            height: 700px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .zone-marker {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            transition: all 0.3s ease;
+        }
+
+        .zone-marker:hover {
+            transform: scale(1.05);
+        }
+
+        .zone-marker::before {
+            content: '';
+            position: absolute;
+            right: 100%;
+            width: 80px;
+            height: 1px;
+            background: #333;
+            margin-right: 8px;
+        }
+
+        .marker-content {
+            background: transparent;
+            border: none;
+            padding: 10px 18px;
+            position: relative;
+        }
+
+        .zone-marker span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Arial', sans-serif;
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.8),
+                0 0 10px rgba(255, 255, 255, 0.6),
+                0 0 15px rgba(255, 255, 255, 0.4),
+                2px 2px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .marker-dot {
+            width: 8px;
+            height: 8px;
+            border: 2px solid #333;
+            background-color: #ff6b35;
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-right: 8px;
+        }
+
+        .zone-a {
+            left: 20%;
+            top: 70%;
+        }
+
+        .zone-b {
+            left: 50%;
+            top: 50%;
+        }
+
+        .footer-text-block {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 60px 40px;
+            margin: 0;
+            border-top: 3px solid #ff6b35;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-content {
+            flex: 1;
+            max-width: 800px;
+        }
+
+        .footer-image-container {
+            flex: 0 0 300px;
+            height: 300px;
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer-text-block h2 {
+            color: #ff6b35;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            text-align: left;
+        }
+
+        .footer-text-block p {
+            color: #ffffff;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 20px;
+                padding: 15px 20px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .zone-marker {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .footer-text-block {
+                padding: 40px 20px;
+                flex-direction: column;
+            }
+
+            .footer-image-container {
+                flex: 0 0 250px;
+                width: 100%;
+                height: 250px;
+            }
+
+            .footer-text-block h2 {
+                font-size: 24px;
+            }
+
+            .footer-text-block p {
+                font-size: 14px;
+            }
+}
