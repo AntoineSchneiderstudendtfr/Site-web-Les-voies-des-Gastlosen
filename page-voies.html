@@ -1,0 +1,386 @@
+<!--
+    Projet : Site web Les Voies des Gastlosen
+    Page : Voies (page-voies.html)
+    Auteur : Antoine Schneider
+    Date de création : 16 janvier 2026
+    Dernière modification : 16 janvier 2026
+    Description : Page listant les voies d'escalade avec
+                  système de recherche dynamique. Affichage
+                  en cartes avec nom, niveau, longueur et
+                  description de chaque voie.
+    Sources : Topo-guide Gastlosen (gastlosen.ch)
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" 
+          content="width=device-width, initial-scale=1.0">
+    <meta name="description" 
+          content="Explorez les voies d'escalade des 
+                   Gastlosen. Recherchez par nom, niveau, 
+                   secteur ou zone.">
+    <title>Les voies des Gastlosen - Voies</title>
+    <link rel="stylesheet" href="style-voies.css">
+</head>
+<body>
+    <div id="page-voies">
+        <!-- Navigation principale -->
+        <nav>
+            <img src="/image/logo.png" 
+                 alt="Logo Gastlosen">
+            <a href="index.html">Accueil</a>
+            <a href="pages-secteurs.html">Secteurs</a>
+            <a href="page-voies.html" 
+               class="active">Voies</a>
+            <a href="page-info-pratique.html">
+                Infos pratiques
+            </a>
+            <a href="page-histoire.html">Histoire</a>
+        </nav>
+        
+        <!-- Barre de recherche -->
+        <div class="search-container">
+            <h1>Rechercher une voie</h1>
+            <div class="search-bar">
+                <input type="text" 
+                       id="searchInput" 
+                       placeholder="Nom, niveau, secteur ou zone..."
+                       aria-label="Rechercher une voie">
+            </div>
+            <p class="search-info">
+                Tapez pour filtrer les voies par nom, 
+                niveau (ex: 6a), secteur ou zone
+            </p>
+        </div>
+        
+        <!-- Conteneur des cartes de voies -->
+        <main class="voies-container" id="voiesContainer">
+            <!-- Voie 1 -->
+            <article class="voie-card" 
+                     data-name="Arête de la Lumière" 
+                     data-niveau="5a" 
+                     data-secteur="Dent de Combette" 
+                     data-zone="Zone A">
+                <div class="voie-thumbnail">
+                    <!-- Placeholder image -->
+                </div>
+                <div class="voie-info">
+                    <h3>Arête de la Lumière</h3>
+                    <p>
+                        <strong>Niveau :</strong> 
+                        <span class="niveau-badge">5a</span>
+                    </p>
+                    <p>
+                        <strong>Longueur :</strong> 
+                        20 mètres
+                    </p>
+                    <p>
+                        <strong>Secteur / zone :</strong> 
+                        <a href="pages-secteurs.html">
+                            Dent de Combette
+                        </a> - Zone A
+                    </p>
+                    <p class="description">
+                        Belle voie d'initiation avec une dalle 
+                        bien exposée au soleil. Parfaite pour 
+                        débuter l'escalade en falaise.
+                    </p>
+                </div>
+            </article>
+            
+            <!-- Voie 2 -->
+            <article class="voie-card" 
+                     data-name="Pilier des Rêves" 
+                     data-niveau="6b+" 
+                     data-secteur="Bire Flue" 
+                     data-zone="Zone C">
+                <div class="voie-thumbnail">
+                    <!-- Placeholder image -->
+                </div>
+                <div class="voie-info">
+                    <h3>Pilier des Rêves</h3>
+                    <p>
+                        <strong>Niveau :</strong> 
+                        <span class="niveau-badge">6b+</span>
+                    </p>
+                    <p>
+                        <strong>Longueur :</strong> 
+                        80 mètres
+                    </p>
+                    <p>
+                        <strong>Secteur / zone :</strong> 
+                        <a href="pages-secteurs.html">
+                            Bire Flue
+                        </a> - Zone C
+                    </p>
+                    <p class="description">
+                        Voie athlétique avec passages en dévers. 
+                        Beau pilier vertical très engagé avec 
+                        protection traditionnelle.
+                    </p>
+                </div>
+            </article>
+            
+            <!-- Voie 3 -->
+            <article class="voie-card" 
+                     data-name="Face Nord" 
+                     data-niveau="7a" 
+                     data-secteur="Glenfiddich" 
+                     data-zone="Zone E">
+                <div class="voie-thumbnail">
+                    <!-- Placeholder image -->
+                </div>
+                <div class="voie-info">
+                    <h3>Face Nord</h3>
+                    <p>
+                        <strong>Niveau :</strong> 
+                        <span class="niveau-badge">7a</span>
+                    </p>
+                    <p>
+                        <strong>Longueur :</strong> 
+                        120 mètres
+                    </p>
+                    <p>
+                        <strong>Secteur / zone :</strong> 
+                        <a href="pages-secteurs.html">
+                            Glenfiddich
+                        </a> - Zone E
+                    </p>
+                    <p class="description">
+                        Grande voie technique dans une face 
+                        ombragée. Passages délicats en fissure 
+                        et dièdre.
+                    </p>
+                </div>
+            </article>
+            
+            <!-- Voie 4 -->
+            <article class="voie-card" 
+                     data-name="Le Dièdre Magique" 
+                     data-niveau="6a" 
+                     data-secteur="Grand-Orgue" 
+                     data-zone="Zone C">
+                <div class="voie-thumbnail">
+                    <!-- Placeholder image -->
+                </div>
+                <div class="voie-info">
+                    <h3>Le Dièdre Magique</h3>
+                    <p>
+                        <strong>Niveau :</strong> 
+                        <span class="niveau-badge">6a</span>
+                    </p>
+                    <p>
+                        <strong>Longueur :</strong> 
+                        45 mètres
+                    </p>
+                    <p>
+                        <strong>Secteur / zone :</strong> 
+                        <a href="pages-secteurs.html">
+                            Grand-Orgue
+                        </a> - Zone C
+                    </p>
+                    <p class="description">
+                        Magnifique dièdre évident avec du 
+                        coincement. Vue spectaculaire au sommet 
+                        sur les Préalpes.
+                    </p>
+                </div>
+            </article>
+            
+            <!-- Voie 5 -->
+            <article class="voie-card" 
+                     data-name="Traversée des Aigles" 
+                     data-niveau="5c" 
+                     data-secteur="Grat Central" 
+                     data-zone="Zone G">
+                <div class="voie-thumbnail">
+                    <!-- Placeholder image -->
+                </div>
+                <div class="voie-info">
+                    <h3>Traversée des Aigles</h3>
+                    <p>
+                        <strong>Niveau :</strong> 
+                        <span class="niveau-badge">5c</span>
+                    </p>
+                    <p>
+                        <strong>Longueur :</strong> 
+                        35 mètres
+                    </p>
+                    <p>
+                        <strong>Secteur / zone :</strong> 
+                        <a href="pages-secteurs.html">
+                            Grat Central
+                        </a> - Zone G
+                    </p>
+                    <p class="description">
+                        Traversée aérienne sur des prises 
+                        franches. Ambiance garantie avec vue 
+                        plongeante.
+                    </p>
+                </div>
+            </article>
+            
+            <!-- Voie 6 -->
+            <article class="voie-card" 
+                     data-name="Fissure du Temps" 
+                     data-niveau="6c" 
+                     data-secteur="Lochgrat Sud" 
+                     data-zone="Zone D">
+                <div class="voie-thumbnail">
+                    <!-- Placeholder image -->
+                </div>
+                <div class="voie-info">
+                    <h3>Fissure du Temps</h3>
+                    <p>
+                        <strong>Niveau :</strong> 
+                        <span class="niveau-badge">6c</span>
+                    </p>
+                    <p>
+                        <strong>Longueur :</strong> 
+                        55 mètres
+                    </p>
+                    <p>
+                        <strong>Secteur / zone :</strong> 
+                        <a href="pages-secteurs.html">
+                            Lochgrat Sud
+                        </a> - Zone D
+                    </p>
+                    <p class="description">
+                        Fissure continue exigeante. Technique 
+                        de coincement indispensable. Friends 
+                        recommandés.
+                    </p>
+                </div>
+            </article>
+            
+            <!-- Voie 7 -->
+            <article class="voie-card" 
+                     data-name="Dalle Enchantée" 
+                     data-niveau="4c" 
+                     data-secteur="Grat / Prima" 
+                     data-zone="Zone B">
+                <div class="voie-thumbnail">
+                    <!-- Placeholder image -->
+                </div>
+                <div class="voie-info">
+                    <h3>Dalle Enchantée</h3>
+                    <p>
+                        <strong>Niveau :</strong> 
+                        <span class="niveau-badge">4c</span>
+                    </p>
+                    <p>
+                        <strong>Longueur :</strong> 
+                        25 mètres
+                    </p>
+                    <p>
+                        <strong>Secteur / zone :</strong> 
+                        <a href="pages-secteurs.html">
+                            Grat / Prima
+                        </a> - Zone B
+                    </p>
+                    <p class="description">
+                        Idéale pour les débutants. Dalle facile 
+                        bien équipée avec vue panoramique. 
+                        Parfaite pour l'initiation.
+                    </p>
+                </div>
+            </article>
+            
+            <!-- Voie 8 -->
+            <article class="voie-card" 
+                     data-name="Surplomb Sauvage" 
+                     data-niveau="7b" 
+                     data-secteur="Fahrenchala" 
+                     data-zone="Zone E">
+                <div class="voie-thumbnail">
+                    <!-- Placeholder image -->
+                </div>
+                <div class="voie-info">
+                    <h3>Surplomb Sauvage</h3>
+                    <p>
+                        <strong>Niveau :</strong> 
+                        <span class="niveau-badge">7b</span>
+                    </p>
+                    <p>
+                        <strong>Longueur :</strong> 
+                        40 mètres
+                    </p>
+                    <p>
+                        <strong>Secteur / zone :</strong> 
+                        <a href="pages-secteurs.html">
+                            Fahrenchala
+                        </a> - Zone E
+                    </p>
+                    <p class="description">
+                        Toit impressionnant avec mouvements 
+                        dynamiques. Réservé aux grimpeurs 
+                        confirmés. Très athlétique.
+                    </p>
+                </div>
+            </article>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p>
+                    <strong>Source :</strong> Informations 
+                    extraites et adaptées du topo-guide 
+                    officiel Gastlosen disponible sur 
+                    <a href="https://www.gastlosen.ch"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        gastlosen.ch
+                    </a>
+                </p>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    © 2026 Les Voies des Gastlosen - 
+                    Antoine Schneider
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script recherche dynamique -->
+    <script>
+        /* Script de recherche en temps réel */
+        const searchInput = 
+            document.getElementById('searchInput');
+        const voiesContainer = 
+            document.getElementById('voiesContainer');
+        const voieCards = 
+            document.querySelectorAll('.voie-card');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = 
+                this.value.toLowerCase().trim();
+            
+            voieCards.forEach(card => {
+                const name = 
+                    card.dataset.name.toLowerCase();
+                const niveau = 
+                    card.dataset.niveau.toLowerCase();
+                const secteur = 
+                    card.dataset.secteur.toLowerCase();
+                const zone = 
+                    card.dataset.zone.toLowerCase();
+                
+                const matches = 
+                    name.includes(searchTerm) || 
+                    niveau.includes(searchTerm) || 
+                    secteur.includes(searchTerm) || 
+                    zone.includes(searchTerm);
+                
+                if (matches || searchTerm === '') {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

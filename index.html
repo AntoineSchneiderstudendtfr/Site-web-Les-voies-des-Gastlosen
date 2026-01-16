@@ -1,56 +1,100 @@
+<!--
+    Projet : Site web Les Voies des Gastlosen
+    Page : Accueil (index.html)
+    Auteur : Antoine Schneider
+    Date de création : 16 janvier 2026
+    Dernière modification : 16 janvier 2026
+    Description : Page d'accueil du site présentant les Gastlosen,
+                  massif d'escalade des Préalpes fribourgeoises.
+                  Contient une vidéo en fond, présentation générale
+                  et carte interactive des zones d'escalade.
+    Sources : Informations tirées du guide "Gastlosen" 
+              publié sur gastlosen.ch
+-->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" 
+          content="Découvrez les Gastlosen, site d'escalade 
+                   emblématique des Préalpes fribourgeoises. 
+                   Guide complet des voies et secteurs.">
     <title>Les voies des Gastlosen - Accueil</title>
-    <link rel="stylesheet" href="style acceuil.css">
+    <link rel="stylesheet" href="style-acceuil.css">
 </head>
 <body>
     <div id="page-accueil">
+        <!-- Navigation principale -->
         <nav>
-            <img src="/image/logo.png" alt="logo">
-            <a href="index.html">Accueil</a>
-            <a href="Pages des secteurs.html">Secteurs</a>
-            <a href="Page des voies.html">Voies</a>
-            <a href="page d'information pratique.html">Infos pratiques</a>
-            <a href="Page de l'histoire des gastlosen.html">Histoire</a>
+            <img src="/image/logo.png" alt="Logo Gastlosen">
+            <a href="index.html" class="active">Accueil</a>
+            <a href="pages-secteurs.html">Secteurs</a>
+            <a href="page-voies.html">Voies</a>
+            <a href="page-info-pratique.html">Infos pratiques</a>
+            <a href="page-histoire.html">Histoire</a>
         </nav>
         
-        <div class="hero">
-            <video class="video-background" autoplay muted loop playsinline>
-                <source src="/video/videofond.mp4" type="video/mp4">
+        <!-- Section hero avec vidéo -->
+        <section class="hero">
+            <video class="video-background" 
+                   autoplay 
+                   muted 
+                   loop 
+                   playsinline
+                   aria-label="Vidéo d'escalade aux Gastlosen">
+                <source src="/video/videofond.mp4" 
+                        type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
             </video>
             <div class="video-overlay"></div>
             <div class="hero-content">
                 <h1>Les voies des Gastlosen</h1>
+                <p class="hero-subtitle">
+                    Escalade dans les Préalpes fribourgeoises
+                </p>
             </div>
-        </div>
+        </section>
         
-        <div class="text-block">
+        <!-- Bloc de présentation -->
+        <section class="text-block">
             <h2>Découvrez les Gastlosen</h2>
             <p>
-                Bienvenue dans l'un des sites d'escalade les plus emblématiques de Suisse. Les Gastlosen, 
-                situées dans les Préalpes fribourgeoises, offrent un terrain de jeu exceptionnel pour tous 
-                les passionnés de grimpe.
+                Bienvenue dans l'un des sites d'escalade les plus 
+                emblématiques de Suisse. Les Gastlosen, situées 
+                dans les Préalpes fribourgeoises, offrent un 
+                terrain de jeu exceptionnel pour tous les 
+                passionnés de grimpe.
             </p>
             <p>
-                Ce massif calcaire spectaculaire se compose de plusieurs tours et parois pouvant atteindre 
-                200 mètres de hauteur. La qualité exceptionnelle du rocher, combinée à la diversité des voies 
-                allant du 4 au 8c, fait des Gastlosen une destination incontournable pour l'escalade sportive 
-                et traditionnelle.
+                Ce massif calcaire spectaculaire se compose de 
+                plusieurs tours et parois pouvant atteindre 200 
+                mètres de hauteur. La qualité exceptionnelle du 
+                rocher, combinée à la diversité des voies allant 
+                du 4 au 8c, fait des Gastlosen une destination 
+                incontournable pour l'escalade sportive et 
+                traditionnelle.
             </p>
             <p>
-                Que vous soyez débutant ou grimpeur confirmé, vous trouverez ici des voies adaptées à votre 
-                niveau dans un cadre naturel préservé et authentique. Explorez nos différents secteurs et 
-                découvrez les voies qui ont forgé la légende de ce lieu mythique.
+                Que vous soyez débutant ou grimpeur confirmé, 
+                vous trouverez ici des voies adaptées à votre 
+                niveau dans un cadre naturel préservé et 
+                authentique. Explorez nos différents secteurs 
+                et découvrez les voies qui ont forgé la légende 
+                de ce lieu mythique.
             </p>
-        </div>
+        </section>
         
-        <div class="zones-section">
+        <!-- Carte interactive des zones -->
+        <section class="zones-section">
+            <h2 class="zones-title">Zones d'escalade</h2>
             <div class="mountain-container">
-                <img src="image/les-gastlosen.jpg" alt="Montagne avec zones" class="mountain-image">
+                <img src="image/les-gastlosen.jpg" 
+                     alt="Vue panoramique des Gastlosen avec 
+                          zones d'escalade" 
+                     class="mountain-image">
                 
+                <!-- Marqueurs de zones A à G -->
                 <div class="zone-marker zone-a">
                     <div class="marker-content">
                         <span>Zone A</span>
@@ -100,22 +144,44 @@
                     <div class="marker-dot"></div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="footer-text-block">
+        <!-- Footer avec sources -->
+        <footer class="footer-text-block">
             <div class="footer-content">
-                <h2>Plus de grimpe au Gastlosen</h2>
+                <h2>Plus de grimpe aux Gastlosen</h2>
                 <p>
-                    Ce site ne répertorie qu'une petite partie des voie au gastlosen. Il y aura certainement des mise à jour à l'avenir mais pour le moment je vous recommande de vous procurez le topo guide des gastlosen.
+                    Ce site ne répertorie qu'une partie des voies 
+                    aux Gastlosen. Il y aura certainement des 
+                    mises à jour à l'avenir mais pour le moment 
+                    nous vous recommandons de vous procurer le 
+                    topo-guide officiel des Gastlosen.
                 </p>
                 <p>
-                    Ce guide ma énormément aidé lors de la création de ce site et c'est de lui que je tien toutes mes sources vous pouvez acheter leur livre sur ce site : <a href="https://www.gastlosen.ch/a-propos-de/">GASTLOSEN.CH</a>
+                    Ce guide m'a énormément aidé lors de la 
+                    création de ce site et c'est de lui que je 
+                    tiens toutes mes sources. Vous pouvez acheter 
+                    leur livre sur ce site : 
+                    <a href="https://www.gastlosen.ch/a-propos-de/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GASTLOSEN.CH
+                    </a>
+                </p>
+                <p class="source-declaration">
+                    <strong>Déclaration des sources :</strong> 
+                    Toutes les informations présentes sur ce site 
+                    proviennent du topo-guide officiel "Gastlosen" 
+                    disponible sur gastlosen.ch. Les descriptions 
+                    de voies, secteurs et accès ont été 
+                    reformulées et adaptées pour ce projet web.
                 </p>
             </div>
             <div class="footer-image-container">
-                <img src="/image/livre.png" alt="Informations Gastlosen">
+                <img src="/image/livre.png" 
+                     alt="Couverture du topo-guide Gastlosen">
             </div>
-        </div>
+        </footer>
     </div>
 </body>
 </html>

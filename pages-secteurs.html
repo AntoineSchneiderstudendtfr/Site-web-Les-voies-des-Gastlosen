@@ -1,0 +1,299 @@
+<!--
+    Projet : Site web Les Voies des Gastlosen
+    Page : Secteurs (pages-secteurs.html)
+    Auteur : Antoine Schneider
+    Date de création : 16 janvier 2026
+    Dernière modification : 16 janvier 2026
+    Description : Page interactive présentant les secteurs
+                  d'escalade organisés par zones (A à G).
+                  Navigation latérale avec affichage dynamique
+                  des informations et voies de chaque secteur.
+    Sources : Topo-guide Gastlosen (gastlosen.ch)
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" 
+          content="width=device-width, initial-scale=1.0">
+    <meta name="description" 
+          content="Explorez les secteurs d'escalade des 
+                   Gastlosen. 7 zones, 21 secteurs avec 
+                   descriptions détaillées et listes de voies.">
+    <title>Les voies des Gastlosen - Secteurs</title>
+    <link rel="stylesheet" href="style-secteur.css">
+</head>
+<body>
+    <div id="page-secteur">
+        <!-- Navigation principale -->
+        <nav>
+            <img src="/image/logo.png" 
+                 alt="Logo Gastlosen">
+            <a href="index.html">Accueil</a>
+            <a href="pages-secteurs.html" 
+               class="active">Secteurs</a>
+            <a href="page-voies.html">Voies</a>
+            <a href="page-info-pratique.html">
+                Infos pratiques
+            </a>
+            <a href="page-histoire.html">Histoire</a>
+        </nav>
+        
+        <!-- Conteneur principal secteurs -->
+        <div class="secteur-container">
+            <!-- Sidebar navigation zones/secteurs -->
+            <aside class="sidebar">
+                <h2 class="sidebar-title">
+                    Zones et Secteurs
+                </h2>
+                <ul class="zone-list">
+                    <!-- Zone A -->
+                    <li data-zone="a">
+                        <span style="color: white;">
+                            Zone A
+                        </span>
+                        <ul class="secteur-menu">
+                            <li data-secteur="a1">
+                                <span class="marker-circle">
+                                </span>
+                                Dent de Combette
+                            </li>
+                            <li data-secteur="a2">
+                                <span class="marker-circle">
+                                </span>
+                                Combette / Corne Aubert
+                            </li>
+                            <li data-secteur="a3">
+                                <span class="marker-circle">
+                                </span>
+                                Corne Aubert Principal
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Zone B -->
+                    <li data-zone="b">
+                        <span style="color: white;">
+                            Zone B
+                        </span>
+                        <ul class="secteur-menu">
+                            <li data-secteur="b1">
+                                <span class="marker-circle">
+                                </span>
+                                Pertet à Bovets
+                            </li>
+                            <li data-secteur="b2">
+                                <span class="marker-circle">
+                                </span>
+                                Grat / Prima / Gravière
+                            </li>
+                            <li data-secteur="b3">
+                                <span class="marker-circle">
+                                </span>
+                                Grubenberghütte
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Zone C -->
+                    <li data-zone="c">
+                        <span style="color: white;">
+                            Zone C
+                        </span>
+                        <ul class="secteur-menu">
+                            <li data-secteur="c1">
+                                <span class="marker-circle">
+                                </span>
+                                Grand-Orgue
+                            </li>
+                            <li data-secteur="c2">
+                                <span class="marker-circle">
+                                </span>
+                                Payat
+                            </li>
+                            <li data-secteur="c3">
+                                <span class="marker-circle">
+                                </span>
+                                Bire Flue
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Zone D -->
+                    <li data-zone="d">
+                        <span style="color: white;">
+                            Zone D
+                        </span>
+                        <ul class="secteur-menu">
+                            <li data-secteur="d1">
+                                <span class="marker-circle">
+                                </span>
+                                Lochgrat Sud
+                            </li>
+                            <li data-secteur="d2">
+                                <span class="marker-circle">
+                                </span>
+                                Gross Turm / Hanglüe
+                            </li>
+                            <li data-secteur="d3">
+                                <span class="marker-circle">
+                                </span>
+                                Hanglüe Nord
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Zone E -->
+                    <li data-zone="e">
+                        <span style="color: white;">
+                            Zone E
+                        </span>
+                        <ul class="secteur-menu">
+                            <li data-secteur="e1">
+                                <span class="marker-circle">
+                                </span>
+                                Glenfiddich
+                            </li>
+                            <li data-secteur="e2">
+                                <span class="marker-circle">
+                                </span>
+                                Glenfiddich Sud
+                            </li>
+                            <li data-secteur="e3">
+                                <span class="marker-circle">
+                                </span>
+                                Fahrenchala
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Zone F -->
+                    <li data-zone="f">
+                        <span style="color: white;">
+                            Zone F
+                        </span>
+                        <ul class="secteur-menu">
+                            <li data-secteur="f1">
+                                <span class="marker-circle">
+                                </span>
+                                Waldeckspitze Ouest
+                            </li>
+                            <li data-secteur="f2">
+                                <span class="marker-circle">
+                                </span>
+                                Waldeckspitze Est
+                            </li>
+                            <li data-secteur="f3">
+                                <span class="marker-circle">
+                                </span>
+                                Petit/Grand Pouce
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Zone G -->
+                    <li data-zone="g">
+                        <span style="color: white;">
+                            Zone G
+                        </span>
+                        <ul class="secteur-menu">
+                            <li data-secteur="g1">
+                                <span class="marker-circle">
+                                </span>
+                                Grat / Col des Moutons
+                            </li>
+                            <li data-secteur="g2">
+                                <span class="marker-circle">
+                                </span>
+                                Grat Central
+                            </li>
+                            <li data-secteur="g3">
+                                <span class="marker-circle">
+                                </span>
+                                Lochgrat Nord
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </aside>
+            
+            <!-- Contenu principal (affiché dynamiquement) -->
+            <main class="main-content" id="main-content">
+                <div class="secteur-header">
+                    <div class="secteur-image-container">
+                        <h2>Sélectionnez un secteur</h2>
+                        <div class="secteur-image">
+                            <!-- Image du secteur -->
+                        </div>
+                    </div>
+                    
+                    <article class="info-box">
+                        <h3>Information sur le secteur</h3>
+                        <p>
+                            Cliquez sur une zone puis sur un 
+                            secteur dans le menu de gauche pour 
+                            afficher les détails.
+                        </p>
+                    </article>
+                </div>
+                
+                <div class="secteur-details">
+                    <section class="access-section">
+                        <h3>Accès</h3>
+                        <p>
+                            Les informations d'accès s'afficheront 
+                            une fois un secteur sélectionné.
+                        </p>
+                    </section>
+                    
+                    <section class="voies-section">
+                        <h3>Voies du secteur</h3>
+                        <ul class="voies-list" id="voies-list">
+                            <!-- Liste dynamique des voies -->
+                        </ul>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>À propos</h4>
+                    <p>
+                        Site web consacré à l'escalade dans 
+                        le massif des Gastlosen.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Sources</h4>
+                    <p>
+                        Informations tirées du topo-guide 
+                        officiel Gastlosen.
+                    </p>
+                </div>
+
+                <div class="footer-section footer-contact">
+                    <h4>Contact</h4>
+                    <p>
+                        Pour toute question, consultez 
+                        gastlosen.ch
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © 2026 Les Voies des Gastlosen - 
+                    Antoine Schneider
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script de gestion interactive -->
+    <script src="script-secteurs.js"></script>
+</body>
+</html>

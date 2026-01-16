@@ -1,0 +1,398 @@
+/*
+    Projet : Site web Les Voies des Gastlosen
+    Fichier : style-info-pratique.css
+    Auteur : Antoine Schneider
+    Date de création : 16 janvier 2026
+    Dernière modification : 16 janvier 2026
+    Description : Feuille de style pour la page infos 
+                  pratiques. Gère la mise en page alternée
+                  des sections avec images et textes.
+    Compatibilité : Chrome, Firefox, Edge, Safari
+*/
+
+/* ============================================
+   RESET ET BASE
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+nav {
+    background: linear-gradient(
+        135deg,
+        rgba(20, 20, 20, 0.95),
+        rgba(40, 40, 40, 0.95)
+    );
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+nav img {
+    width: 80px;
+    height: auto;
+    filter: brightness(1.2);
+    transition: transform 0.3s ease;
+}
+
+nav img:hover {
+    transform: scale(1.05);
+}
+
+nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        #ff6b35,
+        #f7931e
+    );
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover,
+nav a.active {
+    color: #ff6b35;
+    background-color: rgba(255, 107, 53, 0.1);
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 80%;
+}
+
+/* ============================================
+   OVERLAY ET HERO
+   ============================================ */
+
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.hero {
+    position: relative;
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(30, 30, 30, 0.9),
+        rgba(50, 50, 50, 0.9)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 70px);
+    color: white;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 
+        3px 3px 6px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(255, 107, 53, 0.5);
+    animation: titleAppear 1.5s ease-out;
+}
+
+.hero-subtitle {
+    font-size: clamp(18px, 3vw, 24px);
+    color: #e0e0e0;
+    margin-top: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   CONTENU PRINCIPAL
+   ============================================ */
+
+.text-block {
+    padding: 60px 40px;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+/* Sections d'information */
+.info-section {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 80px;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.info-section:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.info-section:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.info-section:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.info-section:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.info-section:nth-child(5) {
+    animation-delay: 1s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Version reverse (image à droite) */
+.info-section.reverse {
+    grid-template-columns: 1fr 400px;
+}
+
+.info-section.reverse .info-image-container {
+    order: 2;
+}
+
+.info-section.reverse .info-text {
+    order: 1;
+}
+
+/* Conteneur d'image */
+.info-image-container {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #ff6b35;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.info-image {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(
+        135deg,
+        #555,
+        #888
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-style: italic;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Texte d'information */
+.info-text {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 4px solid #ff6b35;
+}
+
+.info-text h2 {
+    color: #ff6b35;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.info-text p {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer-text-block {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 60px 40px;
+    margin: 0;
+    border-top: 3px solid #ff6b35;
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-text-block h2 {
+    color: #ff6b35;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.footer-text-block p {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.source-declaration {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 107, 53, 0.1);
+    border-left: 4px solid #ff6b35;
+    border-radius: 4px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 15px 20px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .info-section,
+    .info-section.reverse {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-bottom: 60px;
+    }
+
+    .info-section.reverse .info-image-container {
+        order: 1;
+    }
+
+    .info-section.reverse .info-text {
+        order: 2;
+    }
+
+    .info-image {
+        height: 200px;
+    }
+
+    .text-block {
+        padding: 40px 20px;
+    }
+
+    .footer-text-block {
+        padding: 40px 20px;
+    }
+
+    .footer-text-block h2 {
+        font-size: 24px;
+    }
+
+    .footer-text-block p {
+        font-size: 14px;
+    }
+
+    .info-text h2 {
+        font-size: 24px;
+    }
+
+    .info-text p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .info-image {
+        height: 150px;
+    }
+}
